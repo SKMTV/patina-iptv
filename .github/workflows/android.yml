@@ -51,6 +51,8 @@ jobs:
           bash tools/ci/check-android.sh armv7-linux-androideabi
   android:
     name: android-packaging
+    env:
+      IPTV_VALIDATION_APP_ID: com.hantekllc.iptvrs.validation
     if: inputs.package == true
     runs-on: ubuntu-24.04
     timeout-minutes: 60
