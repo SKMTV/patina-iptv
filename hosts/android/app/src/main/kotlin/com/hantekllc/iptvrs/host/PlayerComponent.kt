@@ -551,6 +551,11 @@ class PlayerComponent(
             }
 
             override fun onPlayerError(error: PlaybackException) {
+                android.util.Log.w(
+                    "SkyMediaPlayerDebug",
+                    "code=${error.errorCodeName}, http=${httpStatus(error)}, retried=$triedOtherFormat"
+                )
+
                 when {
                     error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> {
                         player.seekToDefaultPosition()
